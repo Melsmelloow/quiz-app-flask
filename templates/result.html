@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Quiz Completed</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+    <style>
+        .score {
+            font-size: 32px;
+            font-weight: bold;
+            color: #2e7d32;
+            margin: 10px 0;
+        }
+
+        .message {
+            font-size: 16px;
+            color: #444;
+            margin-bottom: 20px;
+        }
+
+        .restart-btn {
+            display: inline-block;
+            margin-top: 10px;
+            padding: 12px 24px;
+            font-size: 16px;
+            font-weight: bold;
+            background-color: #42a5f5;
+            color: white;
+            border-radius: 12px;
+            text-decoration: none;
+        }
+
+        .restart-btn:hover {
+            background-color: #1e88e5;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Floating decorations -->
+    <div class="floating star" style="top:8%; left:6%; transform: rotate(-8deg);"></div>
+
+    <div class="floating star" style="top:70%; left:15%; animation-delay:8s; transform: rotate(12deg);"></div>
+
+    <div class="floating book" style="top:18%; right:8%; animation-delay:4s; transform: rotate(-5deg);"></div>
+
+    <div class="floating book" style="bottom:10%; right:12%; animation-delay:12s; transform: rotate(10deg);"></div>
+    <div class="cloud-layer"></div>
+    <div class="cloud-layer slow"></div>
+    <div class="cloud-layer fast"></div>
+    <img src="{{ url_for('static', filename='bird.gif') }}" class="bird" alt="Flying bird">
+    <audio id="birdSound" loop>
+        <source src="{{ url_for('static', filename='audio/bird.wav') }}" type="audio/wav">
+    </audio>
+
+
+
+    <div class="container">
+
+        <div class="label">🎉 Quiz Completed!</div>
+
+
+
+        <div class="message">
+            Great job <strong>{{ username }}</strong>! You finished the quiz. Keep practicing and learning!
+        </div>
+        <div class="message">
+            Quiz Results:
+        </div>
+        {% for item in answers_log %}
+        <div class="review-item {{ 'correct' if item.is_correct else 'wrong' }}">
+
+            <!-- Row 1: Question + Answer -->
+            <div class="review-row top">
+                <span class="q">Q{{ loop.index }}.</span>
+                <span class="question">{{ item.question }}</span>
+                <span class="answer">
+                    Your answer: <strong>{{ item.user_answer }}</strong>
+                </span>
+            </div>
+
+            <!-- Row 2: Feedback -->
+            <div class="review-row bottom">
+                {% if item.is_correct %}
+                <span class="status correct">✅ Correct</span>
+                {% else %}
+                <span class="status wrong">
+                    ❌ Correct: <strong>{{ item.correct_answer }}</strong>
+                </span>
+                {% endif %}
+            </div>
+
+        </div>
+        {% endfor %}
+        <div class="score-box">
+            <p>⭐ Your score this session:</p>
+            <h3>{{ score }}</h3>
+        </div>
+
+        <div class="score-box total">
+            <p>🏆 Your total score so far:</p>
+            <h3>{{ total_score }}</h3>
+        </div>
+        <div class="streak-box">
+  🔥 {{ current_streak }} day streak!
+</div>
+
+
+        <a href="/main" class="restart-btn">
+            Try Again 🔄
+        </a>
+
+    </div>
+    <script>
+        const birdSound = document.getElementById("birdSound");
+
+        function startBirdSound() {
+            birdSound.volume = 0.5; // VERY soft (background only)
+            birdSound.play();
+            document.removeEventListener("click", startBirdSound);
+        }
+
+        document.addEventListener("click", startBirdSound);
+    </script>
+</body>
+
+</html>

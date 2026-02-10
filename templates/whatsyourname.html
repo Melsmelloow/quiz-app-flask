@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Welcome!</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+</head>
+
+<body class="landing">
+
+    <!-- Floating decorations -->
+    <div class="floating star" style="top:10%; left:6%;"></div>
+    <div class="floating book" style="bottom:12%; right:8%; animation-delay:6s;"></div>
+
+    <div class="cloud-layer"></div>
+    <div class="cloud-layer slow"></div>
+
+    <!-- HERO -->
+    <section class="hero welcome-hero">
+
+        <div class="hero-content">
+
+            <div class="label">System Quiz</div>
+
+            <h1>Welcome! 👋</h1>
+            <p class="description">
+                Before we start, tell us your name.
+            </p>
+
+            {% if error %}
+            <div class="error-message">{{ error }}</div>
+            {% endif %}
+
+            <form method="post" class="name-form">
+                <input type="text" name="name" placeholder="Enter your name" autofocus required>
+                <button type="submit" class="btn primary">
+                    🚀 Let’s Start
+                </button>
+            </form>
+
+        </div>
+
+        <!-- Roblox-style characters -->
+        <div class="hero-visual">
+            <img src="{{ url_for('static', filename='robox.png') }}" alt="Roblox character">
+        </div>
+
+        <div class="hero-visual2">
+            <img src="{{ url_for('static', filename='roblox.png') }}" alt="Roblox character">
+        </div>
+
+    </section>
+
+</body>
+
+</html>

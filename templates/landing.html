@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>System Quiz</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700&family=Inter:wght@400;500&display=swap"
+        rel="stylesheet">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+</head>
+
+<body class="landing">
+
+    <section class="hero">
+        <div class="hero-content">
+            <div class="label">System Quiz</div>
+
+            <h1 class="app-title">LogicKid: Math and Spelling Games</h1>
+            <h2>Learn. Play. Improve.</h2>
+
+            <p class="description">
+                A fun and interactive quiz app designed to help elementary students
+                improve their math and spelling skills.
+            </p>
+
+            <ul class="feature-list">
+                <li>⏱️ Timed quizzes for better focus</li>
+                <li>🎲 Randomized questions every time</li>
+                <li>✏️ Math & spelling challenges</li>
+                <li>🎨 Kid-friendly design</li>
+            </ul>
+
+            <a href="{{ url_for('main') }}" class="btn primary">
+                🚀 Start Quiz
+            </a>
+        </div>
+
+        <!-- Roblox-style character -->
+        <div class="hero-visual">
+            <img src="{{ url_for('static', filename='robox.png') }}" alt="Roblox character">
+        </div>
+    </section>
+
+</body>
+
+</html>

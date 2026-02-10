@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Choose Difficulty</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body class="landing">
+
+    <!-- Floating decorations (keep yours) -->
+    <div class="floating star" style="top:8%; left:6%;"></div>
+    <div class="floating star" style="top:70%; left:15%; animation-delay:8s;"></div>
+    <div class="floating book" style="top:18%; right:8%; animation-delay:4s;"></div>
+    <div class="floating book" style="bottom:10%; right:12%; animation-delay:12s;"></div>
+
+    <div class="cloud-layer"></div>
+    <div class="cloud-layer slow"></div>
+    <div class="cloud-layer fast"></div>
+
+    <img src="{{ url_for('static', filename='bird.gif') }}" class="bird" alt="Flying bird">
+
+    <!-- HERO -->
+    <section class="hero choose-hero">
+
+        <div class="hero-content">
+
+            <div class="label">{{ title }}</div>
+
+            <h2>Choose Your Difficulty 🎯</h2>
+            <p class="description">
+                Harder levels give you more challenge. Pick wisely!
+            </p>
+
+            <form method="post" class="difficulty-grid">
+
+                <button name="difficulty" value="easy" class="difficulty-card easy">
+                    <h3>Easy</h3>
+                    <p>🟢 Relaxed pace</p>
+                    <span>⏱ 20 sec / question</span>
+                </button>
+
+                <button name="difficulty" value="medium" class="difficulty-card medium">
+                    <h3>Medium</h3>
+                    <p>🟡 Balanced</p>
+                    <span>⏱ 40 sec / question</span>
+                </button>
+
+                <button name="difficulty" value="hard" class="difficulty-card hard">
+                    <h3>Hard</h3>
+                    <p>🔴 Fast & tricky</p>
+                    <span>⏱ 60 sec / question</span>
+                </button>
+
+            </form>
+
+        </div>
+
+    </section>
+
+    <audio id="birdSound" loop>
+        <source src="{{ url_for('static', filename='audio/bird.wav') }}" type="audio/wav">
+    </audio>
+
+    <script>
+        const birdSound = document.getElementById("birdSound");
+        document.addEventListener("click", () => {
+            birdSound.volume = 0.4;
+            birdSound.play().catch(() => { });
+        }, { once: true });
+    </script>
+
+</body>
+
+</html>

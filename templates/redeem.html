@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Save Your Streak</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <div class="container">
+
+        <div class="label danger">🔥 Streak Challenge</div>
+
+        <h2>Save Your Streak!</h2>
+
+        <p class="description redemption-text">
+            You missed a day 😬
+            Answer this <strong>challenge question</strong> correctly to keep your streak alive.
+        </p>
+
+        <div class="challenge-box">
+            {{ question }}
+        </div>
+
+        <form method="post">
+            <input type="text" name="answer" required autofocus placeholder="Type your answer" />
+
+            <button type="submit" class="btn danger">
+                🔥 Save My Streak
+            </button>
+        </form>
+
+        <p class="fine-print">
+            ❗ You only get <strong>one chance</strong>.
+        </p>
+
+    </div>
+
+</body>
+
+</html>

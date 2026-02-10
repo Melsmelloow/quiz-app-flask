@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Time's Up</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+</head>
+
+<body>
+    <!-- Floating decorations -->
+    <div class="floating star" style="top:8%; left:6%; transform: rotate(-8deg);"></div>
+
+    <div class="floating star" style="top:70%; left:15%; animation-delay:8s; transform: rotate(12deg);"></div>
+
+    <div class="floating book" style="top:18%; right:8%; animation-delay:4s; transform: rotate(-5deg);"></div>
+
+    <div class="floating book" style="bottom:10%; right:12%; animation-delay:12s; transform: rotate(10deg);"></div>
+    <div class="cloud-layer"></div>
+    <div class="cloud-layer slow"></div>
+    <div class="cloud-layer fast"></div>
+    <img src="{{ url_for('static', filename='bird.gif') }}" class="bird" alt="Flying bird">
+    <audio id="birdSound" loop>
+        <source src="{{ url_for('static', filename='audio/bird.wav') }}" type="audio/wav">
+    </audio>
+
+
+
+    <div class="container">
+
+
+        <h2>🎉 Time’s Up!</h2>
+        <p>You completed the 10-minute focus session.</p>
+
+        <div class="score-box">
+            <p>⭐ This Session Score:</p>
+            <h3>{{ current_score }}</h3>
+        </div>
+
+        <div class="score-box total">
+            <p>🏆 Total Score So Far:</p>
+            <h3>{{ total_score }}</h3>
+        </div>
+
+
+        <a href="{{ url_for('index') }}" class="btn">
+            🔁 Return to Menu
+        </a>
+
+    </div>
+    <script>
+        const birdSound = document.getElementById("birdSound");
+
+        function startBirdSound() {
+            birdSound.volume = 0.5; // VERY soft (background only)
+            birdSound.play();
+            document.removeEventListener("click", startBirdSound);
+        }
+
+        document.addEventListener("click", startBirdSound);
+    </script>
+
+</body>
+
+</html>

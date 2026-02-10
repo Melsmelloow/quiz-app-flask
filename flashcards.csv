@@ -1,0 +1,66 @@
+question,answer,difficulty,type,definition
+Spelling Question,CAT,easy,spelling,A small domesticated animal that meows
+Spelling Question,REST,easy,spelling,A period of relaxation or sleep
+Spelling Question,BOOK,easy,spelling,A written work with pages
+Spelling Question,PLANE,easy,spelling,A flying vehicle with wings
+Spelling Question,SEA,easy,spelling,A large body of salt water
+Spelling Question,HOUSE,easy,spelling,A building where people live
+Spelling Question,SCHOOL,easy,spelling,A place where students learn
+Spelling Question,PAPER,easy,spelling,Material used for writing or drawing
+Spelling Question,BUTTERFLY,easy,spelling,A colorful insect
+Spelling Question,CLICK,easy,spelling,A short sharp sound or press of a button
+
+Spelling Question,MOUNTAIN,medium,spelling,A very large natural elevation of land
+Spelling Question,PROBLEM,medium,spelling,A question or situation that needs solving
+Spelling Question,DESCRIBE,medium,spelling,To tell or write about something
+Spelling Question,PAINTER,medium,spelling,A person who creates artwork
+Spelling Question,CURIOSITY,medium,spelling,A feeling of wanting to know more
+Spelling Question,ENVIRONMENT,medium,spelling,The surroundings where people animals and plants live
+Spelling Question,GARDEN,medium,spelling,A piece of land for growing plants
+Spelling Question,SCIENTIST,medium,spelling,A person who invents or studies new things
+Spelling Question,JOURNEY,medium,spelling,Traveling from one place to another
+Spelling Question,ARTIFACT,medium,spelling,A substance made by humans not natural
+
+Spelling Question,VARIETY,hard,spelling,Having many different kinds
+Spelling Question,CONFIDENCE,hard,spelling,Belief in yourself and your abilities
+Spelling Question,RESPONSIBILITY,hard,spelling,Something you are expected to take care of
+Spelling Question,COMPASSION,hard,spelling,A strong feeling of sympathy for others
+Spelling Question,INTERPRET,hard,spelling,To explain the meaning of something
+Spelling Question,POPULATION,hard,spelling,All the people living in an area
+Spelling Question,OBSERVE,hard,spelling,To watch carefully
+Spelling Question,SITUATION,hard,spelling,A specific situation or condition
+Spelling Question,CONSEQUENCE,hard,spelling,The result of an action
+Spelling Question,RETROSPECT,hard,spelling,To think about something deeply
+
+What is 6 + 4 × 2?,14,easy,math,
+What is (8 + 2) × 3?,30,easy,math,
+What is 20 − 10 ÷ 2?,15,easy,math,
+What is 5 × 3 + 7?,22,easy,math,
+What is 18 ÷ 3 + 4?,10,easy,math,
+What is 10 + 6 × 2?,22,easy,math,
+What is (12 − 4) ÷ 2?,4,easy,math,
+What is 9 + 8 ÷ 4?,11,easy,math,
+What is 7 × 2 − 5?,9,easy,math,
+What is (5 + 5) ÷ 2?,5,easy,math,
+
+What is 4 + 18 ÷ 3 × 2?,16,medium,math,
+What is (6 + 14) ÷ 4?,5,medium,math,
+What is 5 × (8 − 3) + 2?,27,medium,math,
+What is 36 ÷ (6 + 3)?,4,medium,math,
+What is 7 + 3² × 2?,25,medium,math,
+What is (20 − 8) × 2 ÷ 4?,6,medium,math,
+What is 9 × 2 + 18 ÷ 6?,21,medium,math,
+What is (15 ÷ 3)² − 1?,24,medium,math,
+What is 4 × (5 + 6) ÷ 2?,22,medium,math,
+What is 30 − 4 × 5 + 2?,12,medium,math,
+
+What is (8 + 4)² ÷ 6?,24,hard,math,
+What is 6 + 18 ÷ (3 × 3)?,8,hard,math,
+What is (20 − 5) × (4 + 2) ÷ 3?,30,hard,math,
+What is 10 + 3 × 2² − 4?,18,hard,math,
+What is (36 ÷ 6)² − 5?,31,hard,math,
+What is 48 ÷ (4 + 2) × 3?,24,hard,math,
+What is 5² + 20 ÷ 4 × 2?,35,hard,math,
+What is (9 + 15 ÷ 3) × 2?,28,hard,math,
+What is 50 − (8 + 2)² ÷ 5?,30,hard,math,
+What is (6 × 4 − 8) ÷ 2 + 10?,18,hard,math,

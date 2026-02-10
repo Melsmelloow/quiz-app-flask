@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Quiz Time!</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700&family=Inter:wght@400;500&display=swap"
+        rel="stylesheet">
+
+</head>
+
+<body>
+    <!-- Floating decorations -->
+    <div class="floating star" style="top:8%; left:6%; transform: rotate(-8deg);"></div>
+
+    <div class="floating star" style="top:70%; left:15%; animation-delay:8s; transform: rotate(12deg);"></div>
+
+    <div class="floating book" style="top:18%; right:8%; animation-delay:4s; transform: rotate(-5deg);"></div>
+
+    <div class="floating book" style="bottom:10%; right:12%; animation-delay:12s; transform: rotate(10deg);"></div>
+    <div class="cloud-layer"></div>
+    <div class="cloud-layer slow"></div>
+    <div class="cloud-layer fast"></div>
+    <img src="{{ url_for('static', filename='bird.gif') }}" class="bird" alt="Flying bird">
+
+
+    <audio id="bgMusic" loop>
+        <source src="{{ url_for('static', filename='audio/bgm.mp3') }}" type="audio/mpeg">
+    </audio>
+    <audio id="birdSound" loop>
+        <source src="{{ url_for('static', filename='audio/bird.wav') }}" type="audio/wav">
+    </audio>
+
+
+
+
+    <script>
+        const bgMusic = document.getElementById("bgMusic");
+
+        // Restore playback time
+        const savedTime = sessionStorage.getItem("bgMusicTime");
+        if (savedTime) {
+            bgMusic.currentTime = parseFloat(savedTime);
+        }
+
+        bgMusic.volume = 0.15;
+
+        // Check if music already started before
+        const musicStarted = sessionStorage.getItem("bgMusicStarted");
+
+        if (musicStarted === "true") {
+            // Resume automatically (no click needed)
+            bgMusic.play().catch(() => { });
+        } else {
+            // First-time play requires user interaction
+            document.body.addEventListener("click", () => {
+                bgMusic.play().then(() => {
+                    sessionStorage.setItem("bgMusicStarted", "true");
+                }).catch(() => { });
+            }, { once: true });
+        }
+
+        const form = document.querySelector("form");
+        if (form) {
+            form.addEventListener("submit", () => {
+                bgMusic.volume = 0.05;
+            });
+        }
+
+
+        // Save playback position before page unload
+        window.addEventListener("beforeunload", () => {
+            sessionStorage.setItem("bgMusicTime", bgMusic.currentTime);
+        });
+    </script>
+
+
+
+    <script>
+        const birdSound = document.getElementById("birdSound");
+
+        function startBirdSound() {
+            birdSound.volume = 0.5; // VERY soft (background only)
+            birdSound.play();
+            document.removeEventListener("click", startBirdSound);
+        }
+
+        document.addEventListener("click", startBirdSound);
+    </script>
+
+
+    <div class="container">
+
+        <!-- 🔹 HEADER AREA -->
+        <div class="quiz-header">
+            <div class="header-left">
+                <div class="greeting">
+                    Good luck, {{ session.user_name }}
+                </div>
+                <div class="score">
+                    ⭐ Score: {{ session.score }}
+                </div>
+            </div>
+
+            <div class="header-right">
+                <div class="timer">
+                    ⏰ <span id="timer">{{ remaining }}</span>s
+                </div>
+            </div>
+        </div>
+
+        <!-- 🔹 BODY AREA -->
+        <div class="quiz-body">
+
+            <div class="progress-text">
+                Question {{ current_q }} / {{ total_q }}
+            </div>
+
+            <div class="question-area">
+                {% if qtype == "spelling" %}
+                <div class="label">Spelling Challenge</div>
+                <div class="jumbled">{{ jumbled }}</div>
+                <div class="definition">Definition: {{ definition }}</div>
+                {% else %}
+                <div class="label">Math Challenge</div>
+                <div class="question">{{ question }}</div>
+                {% endif %}
+            </div>
+
+            <form method="post" action="{{ url_for('quiz_answer') }}">
+                <input name="answer" required autofocus {% if freeze %}disabled{% endif %}>
+                {% if error %}
+                <div class="error-message">
+                    {{ error }}
+                </div>
+                {% endif %}
+                <button type="submit" {% if freeze %}disabled{% endif %}>
+                    Submit
+                </button>
+            </form>
+
+
+            {% if feedback %}
+            <div id="feedbackBadge" class="feedback-badge {{ feedback_type }}">
+                {{ feedback }}
+                {% if correct_answer %}
+                <div class="correct-answer">
+                    ✅ Correct answer: <strong>{{ correct_answer }}</strong>
+                </div>
+                {% endif %}
+            </div>
+            {% endif %}
+
+        </div>
+
+    </div>
+
+
+
+
+
+    <script>
+        const feedback = document.getElementById("feedbackBadge");
+
+        if (feedback) {
+            setTimeout(() => {
+                feedback.style.opacity = "0";
+                feedback.style.transform = "scale(0.95)";
+                feedback.style.transition = "all 0.3s ease";
+
+                setTimeout(() => {
+                    feedback.remove();
+                }, 300);
+            }, 3000); // ⏱️ 2 seconds
+        }
+    </script>
+
+    {% if not freeze %}
+    <script>
+        let timeLeft = {{ remaining }};
+        const timerEl = document.getElementById("timer");
+
+        const interval = setInterval(() => {
+            timeLeft--;
+            timerEl.textContent = timeLeft;
+
+            if (timeLeft <= 0) {
+                clearInterval(interval);
+                window.location.replace("{{ url_for('quiz') }}");
+            }
+        }, 1000);
+    </script>
+    {% endif %}
+
+    <!-- AUTO ADVANCE -->
+    {% if freeze %}
+    <script>
+        setTimeout(() => {
+            window.location.replace("{{ url_for('quiz_next') }}");
+        }, 3000);
+    </script>
+    {% endif %}
+</body>
+
+</html>

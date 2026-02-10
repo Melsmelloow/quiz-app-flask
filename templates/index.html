@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>LogicKid: Math and Spelling Games</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+</head>
+
+<body class="landing">
+
+    <!-- Floating decorations -->
+    <div class="floating star" style="top:8%; left:6%;"></div>
+    <div class="floating star" style="top:70%; left:15%; animation-delay:8s;"></div>
+    <div class="floating book" style="top:18%; right:8%; animation-delay:4s;"></div>
+    <div class="floating book" style="bottom:10%; right:12%; animation-delay:12s;"></div>
+
+    <div class="cloud-layer"></div>
+    <div class="cloud-layer slow"></div>
+    <div class="cloud-layer fast"></div>
+
+    <img src="{{ url_for('static', filename='bird.gif') }}" class="bird" alt="Flying bird">
+
+    <audio id="birdSound" loop>
+        <source src="{{ url_for('static', filename='audio/bird.wav') }}" type="audio/wav">
+    </audio>
+
+    <!-- HERO CONTENT -->
+    <section class="hero index-hero">
+
+        <div class="hero-content">
+
+            <h1 class="app-title">LogicKid: Math and Spelling Games</h1>
+            <div class="label">System Quiz</div>
+
+
+
+            <h1>Hello, {{ user_name }} 👋</h1>
+
+            {% if streak_status == "missed" %}
+            <div class="streak-warning">
+                😬 You missed a day!<br>
+                Answer a challenge question to save your streak.
+                <a href="{{ url_for('redeem_streak') }}" class="btn primary small">
+                    🔥 Save My Streak
+                </a>
+            </div>
+            {% else %}
+            <div class="streak-box">
+                🔥 {{ current_streak }} day streak
+            </div>
+            {% endif %}
+
+            <p class="description">
+                Enhance your skills today. Choose a challenge below!
+            </p>
+
+            <!-- QUIZ OPTIONS -->
+            <div class="card-grid hero-grid">
+
+                <a href="/choose/math" class="quiz-card math">
+                    <div class="card-icon">➕</div>
+                    <h3>Math Challenge</h3>
+                    <p>Solve fun math problems</p>
+                </a>
+
+                <a href="/choose/spelling" class="quiz-card spelling">
+                    <div class="card-icon">🔤</div>
+                    <h3>Spelling Bee</h3>
+                    <p>Unscramble words & learn meanings</p>
+                </a>
+
+            </div>
+
+            <p class="focus-note">
+                🎯 Focus Goal: 10 Continuous Minutes
+            </p>
+
+            <p class="progress">
+                ⭐ Total Score: <strong>{{ total_score }}</strong>
+            </p>
+
+        </div>
+
+        <!-- Optional character (Roblox-style) -->
+        <div class="hero-visual">
+            <img src="{{ url_for('static', filename='roblox.png') }}" alt="Roblox character">
+        </div>
+        <div class="hero-visual2">
+            <img src="{{ url_for('static', filename='roblox2.png') }}" alt="Roblox character">
+        </div>
+
+    </section>
+
+    <script>
+        const birdSound = document.getElementById("birdSound");
+        document.addEventListener("click", () => {
+            birdSound.volume = 0.4;
+            birdSound.play().catch(() => { });
+        }, { once: true });
+    </script>
+
+</body>
+
+</html>

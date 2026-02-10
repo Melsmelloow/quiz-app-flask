@@ -1,0 +1,10 @@
+type,difficulty,question,answer
+math,hard,What is (18 × 4) − (6 × 7) + 12?,66
+math,hard,If 3² × 5 + 20 ÷ 4 = ?,50
+math,hard,What is (45 ÷ 5) × (8 − 3)?,45
+math,hard,What is 7 × (12 − 4) + 18?,74
+
+spelling,hard,Spell the word meaning "able to be trusted",reliable
+spelling,hard,Spell the word meaning "to begin something",commence
+spelling,hard,Spell the word meaning "very careful and precise",meticulous
+spelling,hard,Spell the word meaning "not clear or confusing",ambiguous
